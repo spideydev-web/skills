@@ -1,0 +1,6 @@
+{"environments": ["claude-code", "codex", "antigravity"],
+ "programs": [{"name": "git", "check": "git --version", "guide": "https://git-scm.com/downloads/"}],
+ "mcp": [],
+ "skills": [],
+ "keys": [],
+ "network": false}

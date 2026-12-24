@@ -1,0 +1,6 @@
+{"environments": ["claude-code", "codex", "antigravity"],
+ "programs": [{"name": "ffmpeg", "check": "ffmpeg -version", "guide": "https://ffmpeg.org/download.html"}, {"name": "ffprobe", "check": "ffprobe -version", "guide": "https://ffmpeg.org/download.html"}],
+ "mcp": [],
+ "skills": [],
+ "keys": [],
+ "network": false}
