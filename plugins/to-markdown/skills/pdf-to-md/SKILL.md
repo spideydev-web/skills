@@ -102,8 +102,12 @@ they write in, and change nothing else, so that N documents don't drift apart.
 > of the block it belongs to, with a one-line caption saying what it shows (the
 > values, the comparison, the trend).
 >
-> When you finish, no link may point to a file that isn't there and no orphan file
-> may be left in `images/`.
+> Other documents share `images/`. Yours are only the images named like the links in
+> `<file>.raw.md`: the same prefix, then `-p`, a page number and an index
+> (`lecture-6-p03-1.png`). Never delete or move any other file there.
+>
+> When you finish, no link may point to a file that isn't there, and none of this
+> document's images may be left orphan in `images/`.
 >
 > End with `## References`, collecting the bibliographic citations scattered in the
 > slides. At the top, a YAML frontmatter: `title`, `author`, `converted` (date of

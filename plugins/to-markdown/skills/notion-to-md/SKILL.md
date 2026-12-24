@@ -86,7 +86,13 @@ only for the images.
 
 ### Prompt to pass word for word
 
-> Open every image in `images/` and look at it.
+Fill in `<file>`, the exported document.
+
+> Open `<file>.md` and every image it links in `images/`, and look at each one.
+>
+> Other documents share `images/`. Yours are only the images named like the links
+> in `<file>.md`: the same page slug, then `-img-` and a number
+> (`derivatives-img-01.png`). Never delete or move any other file there.
 >
 > If the content is **entirely** text or a table (a screenshot of slides, of code,
 > of a definition), transcribe it in Markdown in place of the `![...]` link and
@@ -98,7 +104,7 @@ only for the images.
 > nothing. Add a one-line caption, in the language of the text, if there is none.
 >
 > When you finish, check that every image link points to an existing file and that
-> no orphan file is left in `images/`.
+> none of this document's images is left orphan in `images/`.
 
 Several documents → one subagent per document, in parallel, same prompt. Without
 subagents, do the work in this session, one document at a time.

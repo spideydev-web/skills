@@ -113,10 +113,13 @@ Amélie (2001).mp4          # spaces + parentheses + accents: risky
 
 ```bash
 for f in *.mkv; do
-  [ -e "${f%.mkv}.mp4" ] && { echo "SKIP $f (the MP4 is already there)"; continue; }
-  ffmpeg -nostdin -n -v error -i "$f" -map 0:v:0 -map 0:a:0 -c copy -sn -dn \
-    -movflags +faststart "${f%.mkv}.mp4" \
-    && echo "OK  $f" || echo "FAIL $f"
+  out="${f%.mkv}.mp4"
+  [ -e "$out" ] && { echo "SKIP $f (the MP4 is already there)"; continue; }
+  if ffmpeg -nostdin -n -v error -i "$f" -map 0:v:0 -map 0:a:0 -c copy -sn -dn \
+    -movflags +faststart "$out"
+  then echo "OK  $f"
+  else rm -f "$out"; echo "FAIL $f"   # only what this run created: it was not there before
+  fi
 done
 ```
 
