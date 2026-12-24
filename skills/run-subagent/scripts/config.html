@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>run-subagent · profiles</title>
+<style>
+:root {
+  --paper: #f3f0e8;
+  --card: #fbf9f4;
+  --ink: #1d1b16;
+  --ink-soft: #6b665a;
+  --rule: #d9d3c4;
+  --accent: #b8420f;
+  --accent-ink: #fff8f0;
+  --ok: #2f6b3a;
+  --bad: #a3231b;
+  --radius: 10px;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15130f;
+    --card: #1e1b16;
+    --ink: #ece7da;
+    --ink-soft: #a29b8a;
+    --rule: #38342b;
+    --accent: #f0894a;
+    --accent-ink: #1a0e05;
+    --ok: #7fc08a;
+    --bad: #f08278;
+  }
+}
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 560px; margin: 0 auto; padding: 32px 16px 56px; }
+header { margin-bottom: 24px; }
+h1 { margin: 0; font: 600 13px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+header p { margin: 10px 0 0; font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
+header small { display: block; margin-top: 6px; color: var(--ink-soft); font-size: .875rem; }
+
+[role="tablist"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-bottom: -1px; position: relative; z-index: 1; }
+[role="tab"] {
+  appearance: none; text-align: left; cursor: pointer; min-width: 0;
+  padding: 10px 10px 9px; border: 1px solid transparent; border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0; background: transparent; color: var(--ink-soft);
+  font: inherit; transition: color .15s, background-color .15s;
+}
+[role="tab"]:hover { color: var(--ink); }
+[role="tab"][aria-selected="true"] { background: var(--card); border-color: var(--rule); color: var(--ink); }
+[role="tab"]:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tab-name { display: block; font: 700 12px/1.2 var(--mono); letter-spacing: .12em; }
+.tab-sum { display: block; margin-top: 4px; font: 11px/1.3 var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .85; }
+
+.panel { background: var(--card); border: 1px solid var(--rule); border-radius: 0 var(--radius) var(--radius) var(--radius); padding: 20px 16px 16px; }
+.panel[hidden], [hidden] { display: none !important; }
+.field { margin-bottom: 20px; }
+label { display: block; margin-bottom: 6px; font: 600 12px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+select {
+  width: 100%; padding: 11px 12px; font: inherit; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--rule); border-radius: 8px; text-overflow: ellipsis;
+}
+select:disabled { opacity: .6; cursor: not-allowed; }
+.hint { margin: 6px 0 0; font-size: .8125rem; color: var(--ink-soft); min-height: 1.2em; overflow-wrap: anywhere; }
+.hint code { font: .75rem var(--mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; }
+.meta { margin: 0 0 18px; font: 11px/1.4 var(--mono); color: var(--ink-soft); }
+.error { margin: 0 0 18px; padding: 10px 12px; border: 1px solid var(--bad); border-radius: 8px; color: var(--bad); font-size: .9375rem; overflow-wrap: anywhere; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 4px; border-top: 1px solid var(--rule); margin-top: 8px; padding-top: 16px; }
+button.btn {
+  appearance: none; cursor: pointer; font: 600 .9375rem var(--sans); padding: 10px 16px; border-radius: 8px;
+  border: 1px solid var(--rule); background: transparent; color: var(--ink); transition: transform .12s, background-color .15s;
+}
+button.btn:hover:not(:disabled) { background: var(--paper); }
+button.btn:active:not(:disabled) { transform: translateY(1px); }
+button.btn:disabled { opacity: .5; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }
+.spacer { flex: 1 1 0; }
+#status { min-height: 1.5em; margin: 12px 0 0; font-size: .9375rem; font-weight: 600; }
+#status.ok { color: var(--ok); }
+#status.bad { color: var(--bad); }
+.loading, .done { padding: 40px 0; text-align: center; color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>run-subagent</h1>
+    <p>Model and effort of each worker</p>
+    <small>Pick from the lists: Codex and Agy are read live from their CLIs, Claude offers its aliases.</small>
+  </header>
+
+  <div id="loading" class="loading" role="status">Reading models from the CLIs…</div>
+
+  <div id="app" hidden>
+    <div role="tablist" aria-label="CLI del worker" id="tabs"></div>
+    <section class="panel" id="panel" role="tabpanel" aria-labelledby="tab-claude">
+      <div id="error" class="error" role="alert" hidden></div>
+      <div id="fields">
+        <div class="field">
+          <label for="model">Model</label>
+          <select id="model"></select>
+          <p class="hint" id="model-id"></p>
+        </div>
+        <div class="field">
+          <label for="effort">Effort</label>
+          <select id="effort"></select>
+          <p class="hint" id="effort-note"></p>
+        </div>
+        <p class="meta" id="source"></p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="save" type="button">Save</button>
+        <button class="btn" id="refresh" type="button">Refresh lists</button>
+        <span class="spacer"></span>
+        <button class="btn" id="close" type="button">Close</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var CLIS = ["claude", "codex", "agy"];
+  var token = new URLSearchParams(location.search).get("t");
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { models: null, profiles: null, active: "claude", draft: {} };
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ "X-Token": token || "" }, opts.headers || {});
+    return fetch(path, opts).then(function (r) {
+      return r.json().then(function (body) {
+        if (!r.ok) throw new Error(body.error || ("HTTP " + r.status));
+        return body;
+      });
+    });
+  }
+
+  function setStatus(text, kind) {
+    var el = $("status");
+    el.textContent = text || "";
+    el.className = kind || "";
+  }
+
+  function findModel(cli, id) {
+    var list = (state.models[cli] || {}).models || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function fill(select, items) {
+    select.textContent = "";
+    items.forEach(function (it) {
+      var o = document.createElement("option");
+      o.value = it.value;
+      o.textContent = it.label;
+      select.appendChild(o);
+    });
+  }
+
+  function renderTabs() {
+    var box = $("tabs");
+    box.textContent = "";
+    CLIS.forEach(function (cli) {
+      var p = state.profiles[cli] || {};
+      var b = document.createElement("button");
+      b.type = "button";
+      b.id = "tab-" + cli;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", String(cli === state.active));
+      b.setAttribute("aria-controls", "panel");
+      b.tabIndex = cli === state.active ? 0 : -1;
+      var name = document.createElement("span");
+      name.className = "tab-name";
+      name.textContent = cli.toUpperCase();
+      var sum = document.createElement("span");
+      sum.className = "tab-sum";
+      sum.textContent = (p.model || "CLI default") + (p.effort ? " · " + p.effort : "");
+      b.appendChild(name);
+      b.appendChild(sum);
+      b.addEventListener("click", function () { select(cli); });
+      b.addEventListener("keydown", function (e) {
+        var i = CLIS.indexOf(cli), n = null;
+        if (e.key === "ArrowRight") n = CLIS[(i + 1) % 3];
+        if (e.key === "ArrowLeft") n = CLIS[(i + 2) % 3];
+        if (n) { e.preventDefault(); select(n); $("tab-" + n).focus(); }
+      });
+      box.appendChild(b);
+    });
+    $("panel").setAttribute("aria-labelledby", "tab-" + state.active);
+  }
+
+  function renderPanel() {
+    var cli = state.active, info = state.models[cli] || { models: [] };
+    var saved = state.profiles[cli] || {};
+    var d = state.draft[cli] || (state.draft[cli] = { model: saved.model || "", effort: saved.effort || "" });
+    var failed = Boolean(info.error);
+
+    $("error").hidden = !failed;
+    $("error").textContent = failed ? "List not available: " + info.error : "";
+    $("fields").hidden = failed;
+    $("save").disabled = failed;
+    setStatus("");
+    if (failed) return;
+
+    var items = info.models.map(function (m) {
+      return { value: m.id, label: m.name === m.id ? m.id : m.name };
+    });
+    if (saved.model && !findModel(cli, saved.model)) items.unshift({ value: saved.model, label: saved.model + " (custom)" });
+    items.unshift({ value: "", label: "CLI default" });
+    fill($("model"), items);
+    $("model").value = d.model;
+    renderModelDependent();
+
+    var meta = "Source: " + info.source + (info.note ? " · " + info.note : "");
+    $("source").textContent = meta;
+  }
+
+  function renderModelDependent() {
+    var cli = state.active, d = state.draft[cli], m = findModel(cli, d.model);
+    var idEl = $("model-id");
+    idEl.textContent = "";
+    var code = document.createElement("code");
+    code.textContent = d.model || "";
+    idEl.appendChild(code);
+
+    var eff = $("effort"), note = $("effort-note");
+    note.textContent = "";
+    if (!d.model) {
+      fill(eff, [{ value: "", label: "CLI default" }]);
+      eff.disabled = true;
+      d.effort = "";
+      note.textContent = "The CLI picks model and effort.";
+    } else if (cli === "agy") {
+      fill(eff, [{ value: "", label: "included in the model" }]);
+      eff.disabled = true;
+      d.effort = "";
+      note.textContent = "On Agy the effort is part of the model name.";
+    } else if (!m) {
+      // A saved model that is not in the list: keep its effort or drop it.
+      var kept = (state.profiles[cli] || {}).effort || "";
+      var choices = [{ value: "", label: "CLI default" }];
+      if (kept) choices.push({ value: kept, label: kept });
+      fill(eff, choices);
+      eff.disabled = !kept;
+      if (d.effort && d.effort !== kept) d.effort = kept;
+      eff.value = d.effort;
+    } else {
+      fill(eff, m.efforts.map(function (e) {
+        return { value: e, label: e + (e === m.default ? " (default)" : "") };
+      }));
+      eff.disabled = false;
+      d.effort = m.efforts.indexOf(d.effort) >= 0 ? d.effort : m.default;
+      eff.value = d.effort;
+    }
+    $("save").disabled = false;
+  }
+
+  function select(cli) {
+    state.active = cli;
+    renderTabs();
+    renderPanel();
+  }
+
+  function load(refresh) {
+    return Promise.all([api("/api/models" + (refresh ? "?refresh=1" : "")), api("/api/profiles")]).then(function (r) {
+      state.models = r[0];
+      state.profiles = r[1].profiles;
+      state.draft = {};
+      $("loading").hidden = true;
+      $("app").hidden = false;
+      renderTabs();
+      renderPanel();
+      if (r[1].warning) setStatus(r[1].warning, "bad");
+    });
+  }
+
+  function fatal(msg) {
+    $("loading").hidden = false;
+    $("loading").textContent = msg;
+  }
+
+  $("model").addEventListener("change", function () {
+    state.draft[state.active].model = $("model").value;
+    setStatus("");
+    renderModelDependent();
+  });
+  $("effort").addEventListener("change", function () {
+    state.draft[state.active].effort = $("effort").value;
+    setStatus("");
+  });
+
+  $("save").addEventListener("click", function () {
+    var cli = state.active, d = state.draft[cli], body = {};
+    body[cli] = { model: d.model, effort: d.effort };
+    $("save").disabled = true;
+    api("/api/profiles", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      state.profiles = r.profiles;
+      renderTabs();
+      setStatus("Saved ✓", "ok");
+    }).catch(function (e) {
+      setStatus("Not saved: " + e.message, "bad");
+    }).then(function () { $("save").disabled = false; });
+  });
+
+  $("refresh").addEventListener("click", function () {
+    var b = $("refresh");
+    b.disabled = true;
+    b.textContent = "Refreshing…";
+    load(true).catch(function (e) { setStatus("Refresh failed: " + e.message, "bad"); })
+      .then(function () { b.disabled = false; b.textContent = "Refresh lists"; });
+  });
+
+  $("close").addEventListener("click", function () {
+    api("/api/shutdown", { method: "POST" }).catch(function () {}).then(function () {
+      $("app").hidden = true;
+      $("loading").hidden = false;
+      $("loading").className = "done";
+      $("loading").textContent = "Server closed. You can close this tab.";
+    });
+  });
+
+  if (!token) {
+    fatal("Missing token: open the page from the link printed by «run-subagent config».");
+  } else {
+    load(false).catch(function (e) { fatal("Error: " + e.message); });
+  }
+})();
+</script>
+</body>
+</html>

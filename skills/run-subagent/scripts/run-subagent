@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# run-subagent — run another CLI's agent headless, with every permission already granted.
+# Usage: run-subagent <claude|codex|agy> [-m MODEL] [-e EFFORT] [-C DIR] <prompt | @file>
+#        run-subagent config|show|init   (local page to choose models / print the config / write an empty one)
+# stdout: only the worker's final message. Full log: path printed on stderr.
+set -euo pipefail
+
+usage() { sed -n '3,4p' "$0" | sed 's/^# //' >&2; exit 2; }
+
+# A worker that starts other workers multiplies costs and file conflicts.
+if [ -n "${RUN_SUBAGENT_WORKER:-}" ]; then
+  echo "run-subagent: nested launch refused, you are already inside a subagent" >&2
+  exit 2
+fi
+
+SELF_DIR="$(cd "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")" && pwd)"
+case "${1:-}" in
+  config) shift; exec python3 "$SELF_DIR/config_server.py" "$@" ;;
+  show|init) exec python3 "$SELF_DIR/config_server.py" "$@" ;;
+esac
+
+[ $# -ge 2 ] || usage
+CLI="$1"; shift
+MODEL=""; EFFORT=""; DIR="$PWD"
+while getopts "m:e:C:" opt; do
+  case $opt in m) MODEL=$OPTARG ;; e) EFFORT=$OPTARG ;; C) DIR=$OPTARG ;; *) usage ;; esac
+done
+shift $((OPTIND - 1))
+[ $# -eq 1 ] || usage
+
+PROMPT="$1"
+if [[ "$PROMPT" == @* ]]; then
+  PROMPT="$(cat "${PROMPT#@}")" || { echo "run-subagent: can't read the prompt file: ${1#@}" >&2; exit 2; }
+fi
+cd "$DIR"
+
+# Precedence: -m/-e flags > ~/.config/run-subagent/config.json > the CLI's own default.
+# An invalid config.json does not stop the script: warning on stderr and no model flag.
+P_MODEL=""; P_EFFORT=""
+{ IFS= read -r P_MODEL; IFS= read -r P_EFFORT; } < <(python3 "$SELF_DIR/config_server.py" get "$CLI") || true
+MODEL="${MODEL:-$P_MODEL}"; EFFORT="${EFFORT:-$P_EFFORT}"
+
+# The runner starts the CLI, waits for the end event, closes the worker and its MCP servers, prints the message.
+exec python3 "$SELF_DIR/runner.py" "$CLI" "$MODEL" "$EFFORT" "$PROMPT"

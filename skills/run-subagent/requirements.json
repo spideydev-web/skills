@@ -1,0 +1,11 @@
+{"environments": ["claude-code", "codex", "antigravity"],
+ "platforms": ["macos", "linux"],
+ "programs": [
+  {"name": "python3", "check": "python3 --version", "guide": "https://www.python.org/downloads/"},
+  {"name": "claude", "check": "claude --version", "guide": "https://code.claude.com/docs/en/setup", "optional": true, "note": "At least one CLI other than the one you are using."},
+  {"name": "codex", "check": "codex --version", "guide": "https://learn.chatgpt.com/docs/codex/cli", "optional": true, "note": "At least one CLI other than the one you are using."},
+  {"name": "agy", "check": "agy --version", "guide": "https://antigravity.google/docs/getting-started/?tab=cli#setup", "optional": true, "note": "At least one CLI other than the one you are using."}],
+ "mcp": [],
+ "skills": [],
+ "keys": [],
+ "network": true}
