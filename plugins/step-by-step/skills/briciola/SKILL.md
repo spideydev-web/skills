@@ -8,7 +8,7 @@ compatibility: "Works in Claude Code, Codex, Antigravity."
 
 # Briciola
 
-Write to the user, and write the tracker, in the user's language.
+Write to the user, and write the tracker, headings and state names included, in the user's language.
 
 One thing at a time, with a trail to pick up again. A path can cover code,
 processes, services or any other project.

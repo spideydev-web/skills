@@ -8,7 +8,7 @@ compatibility: "Works in Claude Code, Codex, Antigravity. Uses the network."
 
 # Scalino
 
-Write to the user, and write the tracker, in the user's language.
+Write to the user, and write the tracker, headings and state names included, in the user's language.
 
 The user does, the agent guides. A step holds a single practical action and the
 way to recognise its outcome; the next step waits for that outcome.
