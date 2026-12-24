@@ -1,0 +1,6 @@
+{"environments": ["claude-code", "codex", "antigravity"],
+ "programs": [{"name": "uv", "check": "uv --version", "guide": "https://docs.astral.sh/uv/getting-started/installation/"}],
+ "mcp": [],
+ "skills": [],
+ "keys": [],
+ "network": true}

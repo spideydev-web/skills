@@ -1,0 +1,6 @@
+{"environments": ["claude-code", "codex", "antigravity"],
+ "programs": [{"name": "uv", "check": "uv --version", "guide": "https://docs.astral.sh/uv/getting-started/installation/"}],
+ "mcp": [],
+ "skills": [{"name": "pdf-to-md", "check": "look for `pdf-to-md` among the available skills", "guide": "https://github.com/spideydev-web/skills", "optional": true}],
+ "keys": [],
+ "network": true}
