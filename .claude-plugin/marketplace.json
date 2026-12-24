@@ -1,0 +1,9 @@
+{
+  "name": "spideydev-skills",
+  "description": "Agent skills for Claude Code, Codex and Antigravity",
+  "owner": {"name": "spideydev-web"},
+  "plugins": [
+    {"name": "step-by-step", "source": "./plugins/step-by-step", "description": "Understand a project in small steps, or be guided through a procedure one action at a time."},
+    {"name": "to-markdown", "source": "./plugins/to-markdown", "description": "Turn PDFs and public Notion pages into Markdown, with their images."}
+  ]
+}

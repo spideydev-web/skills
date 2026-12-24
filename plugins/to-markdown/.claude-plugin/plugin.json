@@ -1,0 +1,6 @@
+{
+  "name": "to-markdown",
+  "description": "Turn PDFs and public Notion pages into Markdown, with their images.",
+  "author": {"name": "spideydev-web"},
+  "license": "MIT"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "step-by-step",
+  "description": "Understand a project in small steps, or be guided through a procedure one action at a time.",
+  "author": {"name": "spideydev-web"},
+  "license": "MIT"
+}

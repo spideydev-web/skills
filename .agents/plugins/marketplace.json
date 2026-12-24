@@ -1,0 +1,7 @@
+{
+  "name": "spideydev-skills",
+  "plugins": [
+    {"name": "step-by-step", "source": {"source": "local", "path": "./plugins/step-by-step"}},
+    {"name": "to-markdown", "source": {"source": "local", "path": "./plugins/to-markdown"}}
+  ]
+}
